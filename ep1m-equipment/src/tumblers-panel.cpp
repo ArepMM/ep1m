@@ -5,7 +5,7 @@
 //------------------------------------------------------------------------------
 EP1MTumblersPanel::EP1MTumblersPanel(QObject *parent) : Device(parent)
 {
-    initControl();
+
 }
 
 //------------------------------------------------------------------------------
@@ -160,74 +160,6 @@ void EP1MTumblersPanel::step(double t, double dt)
             tumbler.reset();
         }
     }
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-void EP1MTumblersPanel::initControl()
-{
-    key_symbol = KEY_Y;
-
-    tumblers[TUMBLER_MSUD].setKeySymbolOn(KEY_9);
-    tumblers[TUMBLER_MSUD].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_MSUD].setKeySymbolOff(KEY_9);
-    tumblers[TUMBLER_MSUD].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_LOCK_VVK].setKeySymbolOn(KEY_0);
-    tumblers[TUMBLER_LOCK_VVK].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_LOCK_VVK].setKeySymbolOff(KEY_0);
-    tumblers[TUMBLER_LOCK_VVK].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_PANT1].setKeySymbolOn(KEY_I);
-    tumblers[TUMBLER_PANT1].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_PANT1].setKeySymbolOff(KEY_I);
-    tumblers[TUMBLER_PANT1].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_PANT2].setKeySymbolOn(KEY_O);
-    tumblers[TUMBLER_PANT2].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_PANT2].setKeySymbolOff(KEY_O);
-    tumblers[TUMBLER_PANT2].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_RETURN_PROTECTION].setKeySymbolOn(KEY_P);
-    tumblers[TUMBLER_RETURN_PROTECTION].setKeyModifierOn(MODIFIER_OnlyAlt);
-    tumblers[TUMBLER_RETURN_PROTECTION].setKeySymbolOff(KEY_Undefined);
-    tumblers[TUMBLER_RETURN_PROTECTION].setKeyModifierOff(KEY_Undefined);
-
-    tumblers[TUMBLER_MAIN_SWITCH].setKeySymbolOn(KEY_P);
-    tumblers[TUMBLER_MAIN_SWITCH].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_MAIN_SWITCH].setKeySymbolOff(KEY_P);
-    tumblers[TUMBLER_MAIN_SWITCH].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_AUX_MACHINES].setKeySymbolOn(KEY_T);
-    tumblers[TUMBLER_AUX_MACHINES].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_AUX_MACHINES].setKeySymbolOff(KEY_T);
-    tumblers[TUMBLER_AUX_MACHINES].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_COMPRESSOR].setKeySymbolOn(KEY_4);
-    tumblers[TUMBLER_COMPRESSOR].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_COMPRESSOR].setKeySymbolOff(KEY_4);
-    tumblers[TUMBLER_COMPRESSOR].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_MOTOR_FAN1].setKeySymbolOn(KEY_1);
-    tumblers[TUMBLER_MOTOR_FAN1].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_MOTOR_FAN1].setKeySymbolOff(KEY_1);
-    tumblers[TUMBLER_MOTOR_FAN1].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_MOTOR_FAN2].setKeySymbolOn(KEY_2);
-    tumblers[TUMBLER_MOTOR_FAN2].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_MOTOR_FAN2].setKeySymbolOff(KEY_2);
-    tumblers[TUMBLER_MOTOR_FAN2].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_MOTOR_FAN3].setKeySymbolOn(KEY_3);
-    tumblers[TUMBLER_MOTOR_FAN3].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_MOTOR_FAN3].setKeySymbolOff(KEY_3);
-    tumblers[TUMBLER_MOTOR_FAN3].setKeyModifierOff(MODIFIER_OnlyControl);
-
-    tumblers[TUMBLER_EPT].setKeySymbolOn(KEY_V);
-    tumblers[TUMBLER_EPT].setKeyModifierOn(MODIFIER_OnlyShift);
-    tumblers[TUMBLER_EPT].setKeySymbolOff(KEY_V);
-    tumblers[TUMBLER_EPT].setKeyModifierOff(MODIFIER_OnlyControl);
 }
 
 //------------------------------------------------------------------------------

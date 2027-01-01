@@ -63,7 +63,7 @@ public:
 
     float getTumblerSoundSignal(size_t tumbler_idx, size_t idx = Trigger::CHANGE_SOUND);
 
-    TriggerControl *getTumblerPtr(size_t tumbler_idx)
+    Trigger *getTumblerPtr(size_t tumbler_idx)
     {
         return &tumblers[tumbler_idx];
     }
@@ -71,12 +71,6 @@ public:
 private:
 
     enum { TUMBLERS_NUMBER = 12 };
-
-    /// Управляющая клавиша ключа
-    std::uint16_t key_symbol = KEY_Undefined;
-
-    /// Предыдущее состояние управляющей клавиши
-    bool prev_key = false;
 
     /// Разрешение установить ключ (для реализации одного ключа на несколько кабин)
     bool is_key_allowed = true;
@@ -88,11 +82,9 @@ private:
     Trigger key_state = Trigger();
 
     /// Тумблеры
-    std::array<TriggerControl, TUMBLERS_NUMBER> tumblers;
+    Trigger tumblers[TUMBLERS_NUMBER];
 
     void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
-
-    void initControl();
 
     bool isAllTumblersOff() const;
 };

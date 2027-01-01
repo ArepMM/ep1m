@@ -120,8 +120,6 @@ private:
     /// Яркость подсветки приборов
     float device_light_intensity[CABS_NUM] = {0.75f, 0.75f};
 
-    bool return_GV = false;
-
     /// Преобразователь частоты и числа фаз (ПЧФ)
     FreqPhaseConverter* freq_phase_conv  = nullptr;
 
@@ -145,6 +143,8 @@ private:
 
     /// Сигнал на проводе Н53
     bool is_N53_on = false;
+
+    bool return_GV = false;
 
     /// Реверсор
     Reversor* reversor = nullptr;
@@ -346,12 +346,20 @@ private:
     std::array<Pantograph*, PANT_NUMBER> pant;
 
     /// Тумблеры и кнопки вне блокируемой панели
-    TriggerControl tumblers[TUMBLERS_COUNT][CABS_NUM];
-    SwitcherControl switchers[SWITCHERS_COUNT][CABS_NUM];
+    Trigger tumblers[TUMBLERS_COUNT][CABS_NUM];
+    Switcher switchers[SWITCHERS_COUNT][CABS_NUM];
     /// Выключатель шкафа питания ШП-21
-    TriggerControl tumbler_power_supply;
+    Trigger tumbler_power_supply;
     /// Дверца тумбы с устройством блокировки тормозов
-    TriggerControl brake_lock_door[CABS_NUM];
+    Trigger brake_lock_door[CABS_NUM];
+
+    /// Условный переключатель поездного/маневрового режима
+    Trigger shunting_mode_switcher[CABS_NUM];
+
+    Trigger autopilot_switcher[CABS_NUM];
+    ep1m_control_t *auto_control[CABS_NUM] = {nullptr, nullptr};
+    ep1m_feedback_t *auto_feedback[CABS_NUM];
+
 
     /// Мотор-вентиляторы М11 - М13
     std::array<MotorFan*, MOTOR_FANS_NUM> motor_fan;
@@ -383,6 +391,17 @@ private:
 
     /// Дешифратор сигнала АЛСН
     DecoderALSN* alsn_decoder[CABS_NUM] = {nullptr, nullptr};
+
+
+    Timer *autoStartTimer = new Timer(0.5, false);
+
+    std::vector<Trigger *> autostart_triggers;
+    size_t start_count = 0;
+    size_t autostart_cab = 0;
+
+    /// Направление последовательности автозапуска:
+    /// false - включение, true - выключение
+    bool autostart_shutdown = false;
 
 
     /// Чтение конфигурационного файла
@@ -514,16 +533,6 @@ private:
 
     double calcTracForce();
 
-    Timer *autoStartTimer = new Timer(0.5, false);
-
-    std::vector<Trigger *> autostart_triggers;
-    size_t start_count = 0;
-    size_t autostart_cab = 0;
-
-    /// Направление последовательности автозапуска:
-    /// false - включение, true - выключение
-    bool autostart_shutdown = false;
-
     /// Инициализация автозапуска
     bool initAutostartProgram(int cab_autostart_request);
 
@@ -538,12 +547,6 @@ private:
     /// значениями vc_inputs)
     void syncClientInputs(int cab_idx);
 
-    ep1m_control_t *auto_control[CABS_NUM] = {nullptr, nullptr};
-
-    ep1m_feedback_t *auto_feedback[CABS_NUM];
-
-    TriggerControl autopilot_switcher[CABS_NUM];
-
     /// Инициализация автоведения
     void initAutopilot(const QString& modules_dir, const QString& custom_cfg_dir);
 
@@ -556,9 +559,6 @@ private:
 
     /// Шаг работы автоведения
     void stepAutopilot(double t, double dt);
-
-    /// Условный переключатель поездного/маневрового режима
-    TriggerControl shunting_mode_switcher[CABS_NUM];
 
 private slots:
 
